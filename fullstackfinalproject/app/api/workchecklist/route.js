@@ -1,5 +1,5 @@
 // app/api/workchecklist/route.js
-import {getAllEntries, createEntry} from '../../../model';
+import {getAllEntries, createEntry, CHECK_FIELDS} from '../../../model';
 
 export async function GET() {
   const entries = await getAllEntries();
@@ -9,20 +9,24 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  const { teamLeader, press, date, crew, estop } = await request.json();
+  const entry = await request.json();
+  const { teamLeader, press, date, crew } = entry;
   if (teamLeader == null || press == null || date == null || crew == null) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json' }
     });
   }
-  if (estop != null && estop !== '' && (typeof estop !== 'string' || Number.isNaN(Date.parse(estop)))) {
-    return new Response(JSON.stringify({ error: 'Invalid E-Stop timestamp' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' }
-    });
+  for (const field of CHECK_FIELDS) {
+    const timestamp = entry[field];
+    if (timestamp != null && timestamp !== '' && (typeof timestamp !== 'string' || Number.isNaN(Date.parse(timestamp)))) {
+      return new Response(JSON.stringify({ error: `Invalid ${field} timestamp` }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
   }
-  const newEntry = await createEntry(teamLeader, press, date, crew, estop);
+  const newEntry = await createEntry(entry);
   return new Response(JSON.stringify(newEntry), {
     headers: { 'Content-Type': 'application/json' }
   });
