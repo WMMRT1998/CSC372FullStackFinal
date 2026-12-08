@@ -1,30 +1,26 @@
 'use client';
 import { useState } from 'react';
 
-const CHECK_BUTTONS = [
-  ['estop', 'E-Stop'],
-  ['stepladder', 'Step Ladder'],
-  ['safetyguards', 'Safety Guards'],
-  ['safeworkarea', 'Safe Work Area'],
-  ['pullrate', 'Pull Rate'],
-  ['tiedowns', 'Tie Downs'],
-  ['cycletime', 'Cycle Time'],
-  ['sprayers', 'Sprayers'],
-  ['solidstest', 'Solids Test'],
-  ['measuringdevice', 'Measuring Device'],
-  ['scalecheck', 'Scale Check'],
-  ['audit', 'Audit'],
-  ['loaderbar', 'Loader Bar'],
-  ['autosprayer', 'Auto Sprayer'],
-  ['agitator', 'Agitator'],
-];
-
 export default function WorkForm() {
   const [teamLeader, setTeamLeader] = useState('');
   const [press, setPress] = useState('');
   const [date, setDate] = useState('');
   const [crew, setCrew] = useState('');
-  const [checks, setChecks] = useState({});
+  const [estop, setEstop] = useState('');
+  const [stepladder, setStepladder] = useState('');
+  const [safetyguards, setSafetyguards] = useState('');
+  const [safeworkarea, setSafeworkarea] = useState('');
+  const [pullrate, setPullrate] = useState('');
+  const [tiedowns, setTiedowns] = useState('');
+  const [cycletime, setCycletime] = useState('');
+  const [sprayers, setSprayers] = useState('');
+  const [solidstest, setSolidstest] = useState('');
+  const [measuringdevice, setMeasuringdevice] = useState('');
+  const [scalecheck, setScalecheck] = useState('');
+  const [audit, setAudit] = useState('');
+  const [loaderbar, setLoaderbar] = useState('');
+  const [autosprayer, setAutosprayer] = useState('');
+  const [agitator, setAgitator] = useState('');
 
 
   const handleSubmit = async (e) => {
@@ -32,14 +28,45 @@ export default function WorkForm() {
     const response = await fetch('/api/workchecklist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ teamLeader, press, date, crew, ...checks }),
+      body: JSON.stringify({
+        teamLeader, press, date, crew,
+        estop,
+        stepladder,
+        safetyguards,
+        safeworkarea,
+        pullrate,
+        tiedowns,
+        cycletime,
+        sprayers,
+        solidstest,
+        measuringdevice,
+        scalecheck,
+        audit,
+        loaderbar,
+        autosprayer,
+        agitator,
+      }),
     });
     if (response.ok) {
       setTeamLeader('');
       setPress('');
       setDate('');
       setCrew('');
-      setChecks({});
+      setEstop('');
+      setStepladder('');
+      setSafetyguards('');
+      setSafeworkarea('');
+      setPullrate('');
+      setTiedowns('');
+      setCycletime('');
+      setSprayers('');
+      setSolidstest('');
+      setMeasuringdevice('');
+      setScalecheck('');
+      setAudit('');
+      setLoaderbar('');
+      setAutosprayer('');
+      setAgitator('');
     }
   };
   return (
@@ -57,18 +84,96 @@ export default function WorkForm() {
       <input
         type="text" value={crew} onChange={(e) => setCrew(e.target.value)} placeholder="Crew"
       />
-      {CHECK_BUTTONS.map(([field, label]) => (
-        <button
-          key={field}
-          type="button"
-          onClick={() => {
-            const timestamp = new Date().toISOString();
-            setChecks((previous) => ({ ...previous, [field]: timestamp }));
-          }}
-        >
-          {label}{checks[field] ? `: ${new Date(checks[field]).toLocaleTimeString()}` : ''}
-        </button>
-      ))}
+      <button
+        type="button"
+        onClick={() => setEstop(new Date().toISOString())}
+      >
+        E-Stop{estop ? `: ${new Date(estop).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setStepladder(new Date().toISOString())}
+      >
+        Step Ladder{stepladder ? `: ${new Date(stepladder).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setSafetyguards(new Date().toISOString())}
+      >
+        Safety Guards{safetyguards ? `: ${new Date(safetyguards).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setSafeworkarea(new Date().toISOString())}
+      >
+        Safe Work Area{safeworkarea ? `: ${new Date(safeworkarea).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setPullrate(new Date().toISOString())}
+      >
+        Pull Rate{pullrate ? `: ${new Date(pullrate).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setTiedowns(new Date().toISOString())}
+      >
+        Tie Downs{tiedowns ? `: ${new Date(tiedowns).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setCycletime(new Date().toISOString())}
+      >
+        Cycle Time{cycletime ? `: ${new Date(cycletime).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setSprayers(new Date().toISOString())}
+      >
+        Sprayers{sprayers ? `: ${new Date(sprayers).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setSolidstest(new Date().toISOString())}
+      >
+        Solids Test{solidstest ? `: ${new Date(solidstest).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setMeasuringdevice(new Date().toISOString())}
+      >
+        Measuring Device{measuringdevice ? `: ${new Date(measuringdevice).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setScalecheck(new Date().toISOString())}
+      >
+        Scale Check{scalecheck ? `: ${new Date(scalecheck).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setAudit(new Date().toISOString())}
+      >
+        Audit{audit ? `: ${new Date(audit).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setLoaderbar(new Date().toISOString())}
+      >
+        Loader Bar{loaderbar ? `: ${new Date(loaderbar).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setAutosprayer(new Date().toISOString())}
+      >
+        Auto Sprayer{autosprayer ? `: ${new Date(autosprayer).toLocaleTimeString()}` : ''}
+      </button>
+      <button
+        type="button"
+        onClick={() => setAgitator(new Date().toISOString())}
+      >
+        Agitator{agitator ? `: ${new Date(agitator).toLocaleTimeString()}` : ''}
+      </button>
       <button type="submit">Create Work Entry</button>
     </form>
   );
