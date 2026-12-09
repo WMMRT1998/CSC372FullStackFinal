@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-
+import styles from './page.module.css';
 export default function WorkForm() {
   const [teamLeader, setTeamLeader] = useState('');
   const [press, setPress] = useState('');
@@ -70,7 +70,7 @@ export default function WorkForm() {
     }
   };
   return (
-    <form onSubmit={handleSubmit} id="work-form">
+    <form onSubmit={handleSubmit} id="work-form" className={styles.work_form}>
       <input
         type="text" value={teamLeader} onChange={(e) => setTeamLeader(e.target.value)} placeholder="Team Leader"
       />
@@ -84,96 +84,128 @@ export default function WorkForm() {
       <input
         type="text" value={crew} onChange={(e) => setCrew(e.target.value)} placeholder="Crew"
       />
-      <button
-        type="button"
-        onClick={() => setEstop(new Date().toISOString())}
-      >
-        E-Stop{estop ? `: ${new Date(estop).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setStepladder(new Date().toISOString())}
-      >
-        Step Ladder{stepladder ? `: ${new Date(stepladder).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setSafetyguards(new Date().toISOString())}
-      >
-        Safety Guards{safetyguards ? `: ${new Date(safetyguards).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setSafeworkarea(new Date().toISOString())}
-      >
-        Safe Work Area{safeworkarea ? `: ${new Date(safeworkarea).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setPullrate(new Date().toISOString())}
-      >
-        Pull Rate{pullrate ? `: ${new Date(pullrate).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setTiedowns(new Date().toISOString())}
-      >
-        Tie Downs{tiedowns ? `: ${new Date(tiedowns).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setCycletime(new Date().toISOString())}
-      >
-        Cycle Time{cycletime ? `: ${new Date(cycletime).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setSprayers(new Date().toISOString())}
-      >
-        Sprayers{sprayers ? `: ${new Date(sprayers).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setSolidstest(new Date().toISOString())}
-      >
-        Solids Test{solidstest ? `: ${new Date(solidstest).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setMeasuringdevice(new Date().toISOString())}
-      >
-        Measuring Device{measuringdevice ? `: ${new Date(measuringdevice).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setScalecheck(new Date().toISOString())}
-      >
-        Scale Check{scalecheck ? `: ${new Date(scalecheck).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setAudit(new Date().toISOString())}
-      >
-        Audit{audit ? `: ${new Date(audit).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setLoaderbar(new Date().toISOString())}
-      >
-        Loader Bar{loaderbar ? `: ${new Date(loaderbar).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setAutosprayer(new Date().toISOString())}
-      >
-        Auto Sprayer{autosprayer ? `: ${new Date(autosprayer).toLocaleTimeString()}` : ''}
-      </button>
-      <button
-        type="button"
-        onClick={() => setAgitator(new Date().toISOString())}
-      >
-        Agitator{agitator ? `: ${new Date(agitator).toLocaleTimeString()}` : ''}
-      </button>
+      {/* Each check_row wrapper provides spacing and a divider through page.module.css. */}
+      {/* type="button" records a timestamp without submitting the form. */}
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setEstop(new Date().toISOString())}
+        >
+          E-Stop{estop ? `: ${new Date(estop).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setStepladder(new Date().toISOString())}
+        >
+          Step Ladder{stepladder ? `: ${new Date(stepladder).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setSafetyguards(new Date().toISOString())}
+        >
+          Safety Guards{safetyguards ? `: ${new Date(safetyguards).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setSafeworkarea(new Date().toISOString())}
+        >
+          Safe Work Area{safeworkarea ? `: ${new Date(safeworkarea).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setPullrate(new Date().toISOString())}
+        >
+          Pull Rate{pullrate ? `: ${new Date(pullrate).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setTiedowns(new Date().toISOString())}
+        >
+          Tie Downs{tiedowns ? `: ${new Date(tiedowns).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setCycletime(new Date().toISOString())}
+        >
+          Cycle Time{cycletime ? `: ${new Date(cycletime).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setSprayers(new Date().toISOString())}
+        >
+          Sprayers{sprayers ? `: ${new Date(sprayers).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setSolidstest(new Date().toISOString())}
+        >
+          Solids Test{solidstest ? `: ${new Date(solidstest).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setMeasuringdevice(new Date().toISOString())}
+        >
+          Measuring Device{measuringdevice ? `: ${new Date(measuringdevice).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setScalecheck(new Date().toISOString())}
+        >
+          Scale Check{scalecheck ? `: ${new Date(scalecheck).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setAudit(new Date().toISOString())}
+        >
+          Audit{audit ? `: ${new Date(audit).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setLoaderbar(new Date().toISOString())}
+        >
+          Loader Bar{loaderbar ? `: ${new Date(loaderbar).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setAutosprayer(new Date().toISOString())}
+        >
+          Auto Sprayer{autosprayer ? `: ${new Date(autosprayer).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
+      <div className={styles.check_row}>
+        <button
+          type="button"
+          onClick={() => setAgitator(new Date().toISOString())}
+        >
+          Agitator{agitator ? `: ${new Date(agitator).toLocaleTimeString()}` : ''}
+        </button>
+      </div>
       <button type="submit">Create Work Entry</button>
     </form>
   );

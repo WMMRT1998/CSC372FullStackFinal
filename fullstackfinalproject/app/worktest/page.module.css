@@ -1,0 +1,30 @@
+/* Stack the form controls vertically and limit the form's width on large screens. */
+.work_form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* Space between each input, check row, and submit button. */
+  width: 100%;
+  max-width: 36rem;
+  padding: 1rem; /* Keep the controls away from the form's edges. */
+}
+
+/* Give inputs and buttons comfortable inner spacing and the same font as the form. */
+.work_form input,
+.work_form button {
+  padding: 0.75rem 1rem;
+  font: inherit;
+}
+
+/* Each check's wrapper adds space below its button and a horizontal divider. */
+.check_row {
+  padding-bottom: 1rem;
+  /* A faint version of the text color keeps the line visible in light and dark mode. */
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+/* Fill the row with the button and align its label and timestamp to the left. */
+.check_row button {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
