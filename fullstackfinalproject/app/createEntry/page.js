@@ -8,6 +8,7 @@ export default async function Home() {
   return (
     <div>
       <h1>Create Work Checklist Entry</h1>
+      <p><Link href="/">Back to Home</Link></p>
       <WorkForm />
     </div>
   );

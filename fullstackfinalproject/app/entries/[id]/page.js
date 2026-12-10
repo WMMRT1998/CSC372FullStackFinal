@@ -100,6 +100,7 @@ export default function EntryPage() {
     <main>
       <Link href="/">Back to entries</Link>
       <h1>Work Entry {entry.id}</h1>
+      <Link href={`/entries/${entry.id}/edit`}>Edit Entry</Link>
       {ENTRY_FIELDS.map(([field, label]) => (
         <p key={field}>
           <strong>{label}:</strong> {formatValue(field, entry[field])}

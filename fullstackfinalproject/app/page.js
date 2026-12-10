@@ -1,4 +1,5 @@
 import WorkForm from "./worktest/WorkForm";
+import DeleteEntryButton from "./deleteEntryButton";
 import { getAllEntries } from "../model";
 import Link from "next/link";
 
@@ -18,12 +19,14 @@ export default async function Home() {
             </p>
             <p>Crew: {listitem.crew}</p>
             <p>Press: {listitem.press}</p>
-            <Link href={`/entries/${listitem.id}`}><button>View Entry</button></Link>
-
+            <p><Link href={`/entries/${listitem.id}`}><button>View Entry</button></Link></p>
+            <p><DeleteEntryButton entryId={listitem.id} /></p>
+            <p><Link href={`/entries/${listitem.id}/edit`}><button>Edit Entry</button></Link></p>
             <hr />
           </div>
         ))}
         <Link href="/createEntry"><button>Create New Entry</button></Link>
+        
       </article>
     </div>
   );

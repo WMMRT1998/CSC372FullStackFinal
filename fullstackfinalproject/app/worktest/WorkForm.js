@@ -3,79 +3,100 @@
 import { useState } from 'react';
 // CSS Modules let us apply this form's styles with styles.work_form and styles.check_row.
 import styles from './page.module.css';
-export default function WorkForm() {
+export default function WorkForm({ initialEntry = null }) {
+  const isEditing = initialEntry !== null;
+  const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState('');
   // Each state value holds an input's contents; its setter updates the value and screen.
-  const [teamLeader, setTeamLeader] = useState('');
-  const [press, setPress] = useState('');
-  const [date, setDate] = useState('');
-  const [crew, setCrew] = useState('');
-  // Each check has its own timestamp. An empty string means it has not been clicked yet.
-  const [estop, setEstop] = useState('');
-  const [stepladder, setStepladder] = useState('');
-  const [safetyguards, setSafetyguards] = useState('');
-  const [safeworkarea, setSafeworkarea] = useState('');
-  const [pullrate, setPullrate] = useState('');
-  const [tiedowns, setTiedowns] = useState('');
-  const [cycletime, setCycletime] = useState('');
-  const [sprayers, setSprayers] = useState('');
-  const [solidstest, setSolidstest] = useState('');
-  const [measuringdevice, setMeasuringdevice] = useState('');
-  const [scalecheck, setScalecheck] = useState('');
-  const [audit, setAudit] = useState('');
-  const [loaderbar, setLoaderbar] = useState('');
-  const [autosprayer, setAutosprayer] = useState('');
-  const [agitator, setAgitator] = useState('');
+  const [teamLeader, setTeamLeader] = useState(initialEntry?.teamleader ?? '');
+  const [press, setPress] = useState(initialEntry?.press ?? '');
+  const [date, setDate] = useState(initialEntry?.date?.slice(0, 10) ?? '');
+  const [crew, setCrew] = useState(initialEntry?.crew ?? '');
+  // Preserve saved timestamps when editing; empty strings represent unchecked items.
+  const [estop, setEstop] = useState(initialEntry?.estop ?? '');
+  const [stepladder, setStepladder] = useState(initialEntry?.stepladder ?? '');
+  const [safetyguards, setSafetyguards] = useState(initialEntry?.safetyguards ?? '');
+  const [safeworkarea, setSafeworkarea] = useState(initialEntry?.safeworkarea ?? '');
+  const [pullrate, setPullrate] = useState(initialEntry?.pullrate ?? '');
+  const [tiedowns, setTiedowns] = useState(initialEntry?.tiedowns ?? '');
+  const [cycletime, setCycletime] = useState(initialEntry?.cycletime ?? '');
+  const [sprayers, setSprayers] = useState(initialEntry?.sprayers ?? '');
+  const [solidstest, setSolidstest] = useState(initialEntry?.solidstest ?? '');
+  const [measuringdevice, setMeasuringdevice] = useState(initialEntry?.measuringdevice ?? '');
+  const [scalecheck, setScalecheck] = useState(initialEntry?.scalecheck ?? '');
+  const [audit, setAudit] = useState(initialEntry?.audit ?? '');
+  const [loaderbar, setLoaderbar] = useState(initialEntry?.loaderbar ?? '');
+  const [autosprayer, setAutosprayer] = useState(initialEntry?.autosprayer ?? '');
+  const [agitator, setAgitator] = useState(initialEntry?.agitator ?? '');
 
 
   const handleSubmit = async (e) => {
     // Stop the browser's normal form submission, which would reload the page.
     e.preventDefault();
     // Send the entry to our API route and wait for its response.
-    const response = await fetch('/api/workchecklist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      // Convert the input values and check timestamps into JSON for the API.
-      body: JSON.stringify({
-        teamLeader, press, date, crew,
-        estop,
-        stepladder,
-        safetyguards,
-        safeworkarea,
-        pullrate,
-        tiedowns,
-        cycletime,
-        sprayers,
-        solidstest,
-        measuringdevice,
-        scalecheck,
-        audit,
-        loaderbar,
-        autosprayer,
-        agitator,
-      }),
-    });
-    // Clear every input and timestamp only after the API reports a successful save.
-    // If the request fails, keep the entered values so the user can try again.
-    if (response.ok) {
-      setTeamLeader('');
-      setPress('');
-      setDate('');
-      setCrew('');
-      setEstop('');
-      setStepladder('');
-      setSafetyguards('');
-      setSafeworkarea('');
-      setPullrate('');
-      setTiedowns('');
-      setCycletime('');
-      setSprayers('');
-      setSolidstest('');
-      setMeasuringdevice('');
-      setScalecheck('');
-      setAudit('');
-      setLoaderbar('');
-      setAutosprayer('');
-      setAgitator('');
+    if (isSaving) return;
+    setError('');
+    setIsSaving(true);
+    try {
+      const response = await fetch(isEditing ? `/api/workchecklist/${initialEntry.id}` : '/api/workchecklist', {
+        method: isEditing ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        // Convert the input values and check timestamps into JSON for the API.
+        body: JSON.stringify({
+          teamLeader, press, date, crew,
+          estop,
+          stepladder,
+          safetyguards,
+          safeworkarea,
+          pullrate,
+          tiedowns,
+          cycletime,
+          sprayers,
+          solidstest,
+          measuringdevice,
+          scalecheck,
+          audit,
+          loaderbar,
+          autosprayer,
+          agitator,
+        }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        throw new Error(body?.error || 'Unable to save the entry. Please try again.');
+      }
+      if (isEditing) {
+        // Load the details page afresh so it displays the saved values.
+        window.location.assign(`/entries/${initialEntry.id}`);
+        return;
+      }
+      // Clear every input and timestamp only after the API reports a successful save.
+      // If the request fails, keep the entered values so the user can try again.
+      if (response.ok) {
+        setTeamLeader('');
+        setPress('');
+        setDate('');
+        setCrew('');
+        setEstop('');
+        setStepladder('');
+        setSafetyguards('');
+        setSafeworkarea('');
+        setPullrate('');
+        setTiedowns('');
+        setCycletime('');
+        setSprayers('');
+        setSolidstest('');
+        setMeasuringdevice('');
+        setScalecheck('');
+        setAudit('');
+        setLoaderbar('');
+        setAutosprayer('');
+        setAgitator('');
+      }
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsSaving(false);
     }
   };
   return (
@@ -96,14 +117,14 @@ export default function WorkForm() {
       />
       {/* Each check_row wrapper provides spacing and a divider through page.module.css. */}
       {/* type="button" prevents submission; each onClick saves the current UTC time as an ISO string. */}
-      {/* Each label shows the saved time in the browser's local time zone, or no time if empty. */}
+      {/* Labels use UTC so prefilled timestamps render consistently on the server and in the browser. */}
       {/* Clicking a check again replaces its previous timestamp with the current time. */}
       <div className={styles.check_row}>
         <button
           type="button"
           onClick={() => setEstop(new Date().toISOString())}
         >
-          E-Stop{estop ? `: ${new Date(estop).toLocaleTimeString()}` : ''}
+          E-Stop{estop ? `: ${new Date(estop).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -111,7 +132,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setStepladder(new Date().toISOString())}
         >
-          Step Ladder{stepladder ? `: ${new Date(stepladder).toLocaleTimeString()}` : ''}
+          Step Ladder{stepladder ? `: ${new Date(stepladder).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -119,7 +140,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setSafetyguards(new Date().toISOString())}
         >
-          Safety Guards{safetyguards ? `: ${new Date(safetyguards).toLocaleTimeString()}` : ''}
+          Safety Guards{safetyguards ? `: ${new Date(safetyguards).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -127,7 +148,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setSafeworkarea(new Date().toISOString())}
         >
-          Safe Work Area{safeworkarea ? `: ${new Date(safeworkarea).toLocaleTimeString()}` : ''}
+          Safe Work Area{safeworkarea ? `: ${new Date(safeworkarea).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -135,7 +156,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setPullrate(new Date().toISOString())}
         >
-          Pull Rate{pullrate ? `: ${new Date(pullrate).toLocaleTimeString()}` : ''}
+          Pull Rate{pullrate ? `: ${new Date(pullrate).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -143,7 +164,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setTiedowns(new Date().toISOString())}
         >
-          Tie Downs{tiedowns ? `: ${new Date(tiedowns).toLocaleTimeString()}` : ''}
+          Tie Downs{tiedowns ? `: ${new Date(tiedowns).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -151,7 +172,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setCycletime(new Date().toISOString())}
         >
-          Cycle Time{cycletime ? `: ${new Date(cycletime).toLocaleTimeString()}` : ''}
+          Cycle Time{cycletime ? `: ${new Date(cycletime).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -159,7 +180,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setSprayers(new Date().toISOString())}
         >
-          Sprayers{sprayers ? `: ${new Date(sprayers).toLocaleTimeString()}` : ''}
+          Sprayers{sprayers ? `: ${new Date(sprayers).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -167,7 +188,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setSolidstest(new Date().toISOString())}
         >
-          Solids Test{solidstest ? `: ${new Date(solidstest).toLocaleTimeString()}` : ''}
+          Solids Test{solidstest ? `: ${new Date(solidstest).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -175,7 +196,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setMeasuringdevice(new Date().toISOString())}
         >
-          Measuring Device{measuringdevice ? `: ${new Date(measuringdevice).toLocaleTimeString()}` : ''}
+          Measuring Device{measuringdevice ? `: ${new Date(measuringdevice).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -183,7 +204,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setScalecheck(new Date().toISOString())}
         >
-          Scale Check{scalecheck ? `: ${new Date(scalecheck).toLocaleTimeString()}` : ''}
+          Scale Check{scalecheck ? `: ${new Date(scalecheck).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -191,7 +212,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setAudit(new Date().toISOString())}
         >
-          Audit{audit ? `: ${new Date(audit).toLocaleTimeString()}` : ''}
+          Audit{audit ? `: ${new Date(audit).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -199,7 +220,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setLoaderbar(new Date().toISOString())}
         >
-          Loader Bar{loaderbar ? `: ${new Date(loaderbar).toLocaleTimeString()}` : ''}
+          Loader Bar{loaderbar ? `: ${new Date(loaderbar).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -207,7 +228,7 @@ export default function WorkForm() {
           type="button"
           onClick={() => setAutosprayer(new Date().toISOString())}
         >
-          Auto Sprayer{autosprayer ? `: ${new Date(autosprayer).toLocaleTimeString()}` : ''}
+          Auto Sprayer{autosprayer ? `: ${new Date(autosprayer).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       <div className={styles.check_row}>
@@ -215,11 +236,14 @@ export default function WorkForm() {
           type="button"
           onClick={() => setAgitator(new Date().toISOString())}
         >
-          Agitator{agitator ? `: ${new Date(agitator).toLocaleTimeString()}` : ''}
+          Agitator{agitator ? `: ${new Date(agitator).toLocaleTimeString('en-US', { timeZone: 'UTC' })} UTC` : ''}
         </button>
       </div>
       {/* This button submits the form, which calls handleSubmit above. */}
-      <button type="submit">Create Work Entry</button>
+      {error && <p role="alert">{error}</p>}
+      <button type="submit" disabled={isSaving}>
+        {isSaving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Work Entry'}
+      </button>
     </form>
   );
 }
