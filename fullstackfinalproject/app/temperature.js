@@ -21,7 +21,8 @@ async function Temperature() {
 
 async function getDailyHigh() {
     const response = await fetch(
-        "https://api.open-meteo.com/v1/forecast?latitude=35.7079&longitude=-79.8136&daily=temperature_2m_max&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=1"
+        "https://api.open-meteo.com/v1/forecast?latitude=35.7079&longitude=-79.8136&daily=temperature_2m_max&timezone=America%2FNew_York&temperature_unit=fahrenheit&forecast_days=1",
+        { cache: "no-store" }
     );
 
     const data = await response.json();
