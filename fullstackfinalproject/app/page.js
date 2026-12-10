@@ -2,10 +2,12 @@ import WorkForm from "./worktest/WorkForm";
 import DeleteEntryButton from "./deleteEntryButton";
 import { getAllEntries } from "../model";
 import Link from "next/link";
+//to fix bug with Render 
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const workchecklist = await getAllEntries();
-
+  
   return (
     <div>
       <h1>Work Checklist Entries</h1>
