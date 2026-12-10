@@ -9,9 +9,9 @@ async function Temperature() {
     let breakMessage;
 
     if (high > 90) {
-        breakMessage = "30-minute breaks required";
+        breakMessage = "Temperature is " + high + "°F. 30-minute breaks required";
     } else {
-        breakMessage = "Normal breaks";
+        breakMessage = "Temperature is " + high + "°F. Normal breaks";
     }
 
     return (
