@@ -1,11 +1,15 @@
+// This component runs in the browser so it can use state and handle clicks.
 'use client';
 import { useState } from 'react';
+// CSS Modules let us apply this form's styles with styles.work_form and styles.check_row.
 import styles from './page.module.css';
 export default function WorkForm() {
+  // Each state value holds an input's contents; its setter updates the value and screen.
   const [teamLeader, setTeamLeader] = useState('');
   const [press, setPress] = useState('');
   const [date, setDate] = useState('');
   const [crew, setCrew] = useState('');
+  // Each check has its own timestamp. An empty string means it has not been clicked yet.
   const [estop, setEstop] = useState('');
   const [stepladder, setStepladder] = useState('');
   const [safetyguards, setSafetyguards] = useState('');
@@ -24,10 +28,13 @@ export default function WorkForm() {
 
 
   const handleSubmit = async (e) => {
+    // Stop the browser's normal form submission, which would reload the page.
     e.preventDefault();
+    // Send the entry to our API route and wait for its response.
     const response = await fetch('/api/workchecklist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      // Convert the input values and check timestamps into JSON for the API.
       body: JSON.stringify({
         teamLeader, press, date, crew,
         estop,
@@ -47,6 +54,8 @@ export default function WorkForm() {
         agitator,
       }),
     });
+    // Clear every input and timestamp only after the API reports a successful save.
+    // If the request fails, keep the entered values so the user can try again.
     if (response.ok) {
       setTeamLeader('');
       setPress('');
@@ -71,6 +80,7 @@ export default function WorkForm() {
   };
   return (
     <form onSubmit={handleSubmit} id="work-form" className={styles.work_form}>
+      {/* Controlled inputs display their state value and update it as the user types. */}
       <input
         type="text" value={teamLeader} onChange={(e) => setTeamLeader(e.target.value)} placeholder="Team Leader"
       />
@@ -85,7 +95,9 @@ export default function WorkForm() {
         type="text" value={crew} onChange={(e) => setCrew(e.target.value)} placeholder="Crew"
       />
       {/* Each check_row wrapper provides spacing and a divider through page.module.css. */}
-      {/* type="button" records a timestamp without submitting the form. */}
+      {/* type="button" prevents submission; each onClick saves the current UTC time as an ISO string. */}
+      {/* Each label shows the saved time in the browser's local time zone, or no time if empty. */}
+      {/* Clicking a check again replaces its previous timestamp with the current time. */}
       <div className={styles.check_row}>
         <button
           type="button"
@@ -206,6 +218,7 @@ export default function WorkForm() {
           Agitator{agitator ? `: ${new Date(agitator).toLocaleTimeString()}` : ''}
         </button>
       </div>
+      {/* This button submits the form, which calls handleSubmit above. */}
       <button type="submit">Create Work Entry</button>
     </form>
   );
