@@ -1,4 +1,5 @@
 import WorkForm from "./worktest/WorkForm";
+import Temperature from "./temperature";
 import DeleteEntryButton from "./deleteEntryButton";
 import { getAllEntries } from "../model";
 import Link from "next/link";
@@ -30,6 +31,11 @@ export default async function Home() {
         <Link href="/createEntry"><button>Create New Entry</button></Link>
         
       </article>
+
+      <footer>
+        <Temperature />
+      </footer>
+      
     </div>
   );
 }
